@@ -1015,6 +1015,60 @@ html.sk .prod-open-item{border-left-width:3px}
 .pm-lista{margin:0 0 14px 18px;padding:0;font-size:13px;list-style:disc}
 .pm-lista li{margin:3px 0}
 html[dir="rtl"] .pm-lista{margin:0 18px 14px 0}
+/* ── v11.10: croquis de medidas de bombos en "Pedir material" ── */
+.pmc-tipo{display:flex;flex-wrap:wrap}
+.pmc-tipo-b{flex:1 1 0;min-height:40px;padding:6px 10px;border:1px solid var(--green);background:var(--surface);color:var(--green);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pmc-tipo-b+.pmc-tipo-b{border-inline-start:0}
+.pmc-tipo-b.on{background:var(--green);color:#fff}
+.pmc-fig{margin:0 0 8px;padding:6px;border:1px solid var(--border);background:#fff;direction:ltr}
+.pmc-fig svg{display:block;width:100%;height:auto;max-height:320px}
+.pmc-fig figcaption{padding:2px 4px 0;font-size:12px;color:var(--gray-muted)}
+html[dir="rtl"] .pmc-fig figcaption{direction:rtl}
+.pmc-fig .pz{fill:#fff;stroke:#464646;stroke-width:1.6}
+.pmc-fig .pz.bo,.pmc-fig .bf{fill:#E3EEE6}
+.pmc-fig .bl{fill:#fff}
+.pmc-fig .ra{fill:#F6F6F6;stroke:#464646;stroke-width:1.2}
+.pmc-fig .ro{fill:none;stroke:#464646;stroke-width:.9}
+.pmc-fig .ar{fill:none;stroke:#464646;stroke-width:1.6}
+.pmc-fig .oc{stroke:#868686;stroke-width:1;stroke-dasharray:6 4}
+.pmc-fig .si{stroke:#868686;stroke-width:.8;stroke-dasharray:18 4 3 4}
+.pmc-fig .rt{font-size:12px;font-weight:600;fill:#275D3A}
+.pmc-fig .tx{font-size:10px;font-weight:500;fill:#464646}
+.pmc-fig .rf line,.pmc-cota line{stroke:#275D3A;stroke-width:.9}
+.pmc-cota polygon,.pmc-cota .tg{fill:#275D3A}
+.pmc-cota .ha{fill:#fff}
+.pmc-cota .tt{font-size:11px;font-weight:600;fill:#fff}
+.pmc-cota .hi{fill:transparent}
+#pmc-zona .pmc-cota .hi{cursor:pointer}
+.pmc-cota.on line{stroke:#E87146;stroke-width:2}
+.pmc-cota.on polygon,.pmc-cota.on .tg{fill:#E87146}
+.pmc-cota.on .tt{fill:#464646}
+.pmc-sec{margin:12px 0 6px;font-size:12px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.4px}
+.pmc-lado{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.pmc-lado label{font-size:13px}
+.pmc-filas{display:flex;flex-direction:column;gap:6px}
+.pmc-fila{display:grid;grid-template-columns:40px minmax(0,1fr) 128px;align-items:center;gap:10px}
+.pmc-letra{display:flex;align-items:center;justify-content:center;height:32px;background:var(--green);color:#fff;font-size:14px;font-weight:600}
+.pmc-fila:focus-within .pmc-letra{background:var(--orange);color:var(--gray-text)}
+.pmc-fila label{display:flex;flex-direction:column;min-width:0;margin:0}
+.pmc-fila label b{display:block;font-size:13px;font-weight:600}
+.pmc-fila label small{display:block;font-size:11.5px;color:var(--gray-muted)}
+.pmc-caja{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-muted)}
+.pmc-caja input{min-width:0;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.pmc-caja input.pmc-mal{border-color:var(--red)}
+.pmc-nota{margin:8px 0 14px;font-size:12px;color:var(--gray-muted)}
+.pmc-comp{margin:8px 0;padding:8px 10px;border-inline-start:4px solid var(--border);background:var(--bg);font-size:12.5px}
+.pmc-comp.ok{border-inline-start-color:var(--green)}
+.pmc-comp.aviso{border-inline-start-color:var(--orange)}
+.pmc-tabla{width:100%;margin:4px 0 8px;border-collapse:collapse;font-size:13px}
+.pmc-tabla th{padding:6px 8px;background:var(--green);color:#fff;font-size:12px;font-weight:600;text-align:start}
+.pmc-tabla td{padding:5px 8px;border-bottom:1px solid var(--border)}
+.pmc-tabla .pmc-tc{width:44px;font-weight:600;color:var(--green)}
+.pmc-tabla .pmc-tv{white-space:nowrap;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+#pmc-ficha .pmc-fig svg{max-height:260px}
+/* el croquis se queda a la vista mientras se rellenan sus casillas */
+.pmc-bloque{margin-bottom:6px}
+@media(min-height:620px){#pmc-zona .pmc-bloque>.pmc-fig{position:sticky;top:0;z-index:2}}
 @media(max-width:768px){
   .pm-desk{display:none}
   .pm-movil{display:grid}
@@ -1250,7 +1304,7 @@ html[dir="rtl"] .pm-lista{margin:0 18px 14px 0}
         <button class="lang-btn" title="English"  onclick="I18N.setLang('en')">EN</button>
         <button class="lang-btn" title="العربية" onclick="I18N.setLang('ar')">AR</button>
       </div>
-      <div style="text-align:center;font-size:10px;color:rgba(255,255,255,0.3);margin-bottom:8px;letter-spacing:0.5px">GMAO · v11.9</div>
+      <div style="text-align:center;font-size:10px;color:rgba(255,255,255,0.3);margin-bottom:8px;letter-spacing:0.5px">GMAO · v11.10</div>
       <div class="sidebar-user" id="sidebar-user-info" onclick="App.switchUser()">
         <div class="sidebar-user-avatar" id="sidebar-avatar">?</div>
         <div class="sidebar-user-info">
@@ -1542,6 +1596,45 @@ const I18N = {
 
   _msgs: {
     es: {
+      // ── v11.10: croquis de medidas de bombos en "Pedir material" ──
+      x_pmc_que:'¿Qué pides?',
+      x_pmc_t_material:'Material', x_pmc_t_retorno:'Bombo de retorno', x_pmc_t_motriz:'Bombo motriz',
+      x_pmc_t_retorno_eje:'Bombo de retorno y eje', x_pmc_t_motriz_eje:'Bombo motriz y eje',
+      x_pmc_cap_retorno:'Bombo de retorno. Croquis sin escala; todas las cotas en mm.',
+      x_pmc_cap_motriz:'Bombo motriz, vista general. Croquis sin escala; todas las cotas en mm.',
+      x_pmc_cap_detalle:'Lado motor ampliado: asiento del rodamiento y punta de motor.',
+      x_pmc_cap_chavetero:'Chavetero: sección del eje y punta de motor vista desde la ranura.',
+      x_pmc_lado1:'LADO 1', x_pmc_lado2:'LADO 2', x_pmc_lado_op:'LADO OPUESTO', x_pmc_lado_mot:'LADO MOTOR',
+      x_pmc_bombo:'BOMBO', x_pmc_eje:'EJE', x_pmc_asiento:'asiento', x_pmc_punta:'punta de motor',
+      x_pmc_seccion:'sección del eje', x_pmc_vista_ranura:'punta de motor, vista desde la ranura',
+      x_pmc_g_bombo:'Bombo y eje', x_pmc_g_lado1:'Eje, lado 1', x_pmc_g_lado2:'Eje, lado 2',
+      x_pmc_g_opuesto:'Lado opuesto al motor', x_pmc_g_motor:'Lado motor', x_pmc_g_motor2:'Lado motor: asiento y punta', x_pmc_g_chav:'Chavetero',
+      x_pmc_c_A:'Largo del bombo', x_pmc_h_A:'ancho de la tabla, de borde a borde',
+      x_pmc_c_B:'Ø del bombo', x_pmc_h_B:'diámetro exterior',
+      x_pmc_c_C:'Largo total del eje', x_pmc_h_C:'de punta a punta',
+      x_pmc_c_D:'Ø del eje junto al bombo', x_pmc_h_D:'cuerpo del eje',
+      x_pmc_c_E:'Saliente del eje', x_pmc_h_E:'del borde del bombo a la punta del eje',
+      x_pmc_c_F:'Ø asiento rodamiento', x_pmc_h_F:'tramo rebajado de la punta', x_pmc_h_F2m:'primer escalón',
+      x_pmc_c_G:'Largo del asiento', x_pmc_h_G:'longitud del tramo rebajado', x_pmc_h_G2m:'largo del primer escalón',
+      x_pmc_c_H:'Ø punta de motor', x_pmc_h_H:'tramo del chavetero',
+      x_pmc_c_J:'Largo punta de motor', x_pmc_h_J:'largo del tramo con chavetero',
+      x_pmc_c_K:'Ancho del chavetero', x_pmc_h_K:'ancho de la ranura',
+      x_pmc_c_L:'Profundidad del chavetero', x_pmc_h_L:'desde la superficie del eje al fondo',
+      x_pmc_c_M:'Largo del chavetero', x_pmc_h_M:'longitud de la ranura',
+      x_pmc_c_N:'Distancia del chavetero a la punta', x_pmc_h_N:'0 si llega hasta la punta del eje',
+      x_pmc_lado1_ref:'El lado 1 es el lado de…', x_pmc_lado1_ph:'pasillo, pared, cuadro eléctrico…',
+      x_pmc_lado_de:'lado de {l}', x_pmc_lado1_es:'lado 1 = lado de {l}',
+      x_pmc_nota_rebaje:'Si la punta del eje no tiene rebaje, F = D y G = E.',
+      x_pmc_nota_escalon:'Si el lado motor solo tiene un escalón, H = F2 y J = 0.',
+      x_pmc_comp_falta:'Comprobación: rellena A, C, E1 y E2 y aquí verás si E1 + A + E2 coincide con C.',
+      x_pmc_comp_ok:'Cuadra: E1 + A + E2 = {s} mm, igual que C.',
+      x_pmc_comp_mal:'No cuadra: E1 + A + E2 = {s} mm y C = {c} mm (diferencia de {d} mm). Revisa esas cuatro medidas.',
+      x_pmc_err_num:'Escribe solo el número, en mm, en: {c}.',
+      x_pmc_err_vacio:'Rellena al menos una medida del croquis.',
+      x_pmc_faltan:'Faltan {n} medidas por rellenar ({c}). ¿Enviar la petición igualmente?',
+      x_pmc_ficha:'Croquis de medidas', x_pmc_cotas_mm:'Cotas en mm',
+      x_pmc_copiar:'Copiar medidas', x_pmc_copiado:'Medidas copiadas', x_pmc_no_copiado:'No se han podido copiar las medidas.',
+      x_pmc_sin_campo:'Para guardar croquis de bombos falta un campo en la base de datos. Hay que volver a ejecutar peticiones_setup.sql en Supabase › SQL Editor y recargar.',
       // ── v11.9: pedir una referencia desde Inventario ──
       x_inv_pedir:'Pedir', x_inv_pedir_tt:'Pedir esta referencia',
       x_inv_pedir_cambios:'Has cambiado datos de este producto y no están guardados. Si sigues, esos cambios se pierden.',
@@ -2157,6 +2250,45 @@ const I18N = {
       acceso_restringido_admin:'Acceso restringido a Responsables y Administradores.',
     },
     en: {
+      // ── v11.10: croquis de medidas de bombos en "Pedir material" ──
+      x_pmc_que:'What are you requesting?',
+      x_pmc_t_material:'Material', x_pmc_t_retorno:'Return drum', x_pmc_t_motriz:'Drive drum',
+      x_pmc_t_retorno_eje:'Return drum and shaft', x_pmc_t_motriz_eje:'Drive drum and shaft',
+      x_pmc_cap_retorno:'Return drum. Sketch not to scale; all dimensions in mm.',
+      x_pmc_cap_motriz:'Drive drum, general view. Sketch not to scale; all dimensions in mm.',
+      x_pmc_cap_detalle:'Motor side enlarged: bearing seat and motor end.',
+      x_pmc_cap_chavetero:'Keyway: shaft section and motor end seen from the slot.',
+      x_pmc_lado1:'SIDE 1', x_pmc_lado2:'SIDE 2', x_pmc_lado_op:'OPPOSITE SIDE', x_pmc_lado_mot:'MOTOR SIDE',
+      x_pmc_bombo:'DRUM', x_pmc_eje:'SHAFT', x_pmc_asiento:'seat', x_pmc_punta:'motor end',
+      x_pmc_seccion:'shaft section', x_pmc_vista_ranura:'motor end, seen from the slot',
+      x_pmc_g_bombo:'Drum and shaft', x_pmc_g_lado1:'Shaft, side 1', x_pmc_g_lado2:'Shaft, side 2',
+      x_pmc_g_opuesto:'Side opposite the motor', x_pmc_g_motor:'Motor side', x_pmc_g_motor2:'Motor side: seat and end', x_pmc_g_chav:'Keyway',
+      x_pmc_c_A:'Drum length', x_pmc_h_A:'face width, edge to edge',
+      x_pmc_c_B:'Drum Ø', x_pmc_h_B:'outer diameter',
+      x_pmc_c_C:'Total shaft length', x_pmc_h_C:'end to end',
+      x_pmc_c_D:'Shaft Ø next to the drum', x_pmc_h_D:'shaft body',
+      x_pmc_c_E:'Shaft overhang', x_pmc_h_E:'from the drum edge to the shaft end',
+      x_pmc_c_F:'Bearing seat Ø', x_pmc_h_F:'stepped-down part of the end', x_pmc_h_F2m:'first step',
+      x_pmc_c_G:'Seat length', x_pmc_h_G:'length of the stepped-down part', x_pmc_h_G2m:'length of the first step',
+      x_pmc_c_H:'Motor end Ø', x_pmc_h_H:'keyway section',
+      x_pmc_c_J:'Motor end length', x_pmc_h_J:'length of the section with the keyway',
+      x_pmc_c_K:'Keyway width', x_pmc_h_K:'slot width',
+      x_pmc_c_L:'Keyway depth', x_pmc_h_L:'from the shaft surface to the bottom',
+      x_pmc_c_M:'Keyway length', x_pmc_h_M:'slot length',
+      x_pmc_c_N:'Distance from keyway to shaft end', x_pmc_h_N:'0 if it reaches the shaft end',
+      x_pmc_lado1_ref:'Side 1 is the side of…', x_pmc_lado1_ph:'aisle, wall, electrical cabinet…',
+      x_pmc_lado_de:'side of {l}', x_pmc_lado1_es:'side 1 = side of {l}',
+      x_pmc_nota_rebaje:'If the shaft end has no step, F = D and G = E.',
+      x_pmc_nota_escalon:'If the motor side has only one step, H = F2 and J = 0.',
+      x_pmc_comp_falta:'Check: fill in A, C, E1 and E2 to see whether E1 + A + E2 matches C.',
+      x_pmc_comp_ok:'OK: E1 + A + E2 = {s} mm, same as C.',
+      x_pmc_comp_mal:'Mismatch: E1 + A + E2 = {s} mm and C = {c} mm (difference of {d} mm). Check those four dimensions.',
+      x_pmc_err_num:'Enter only the number, in mm, in: {c}.',
+      x_pmc_err_vacio:'Fill in at least one dimension of the sketch.',
+      x_pmc_faltan:'{n} dimensions are still empty ({c}). Send the request anyway?',
+      x_pmc_ficha:'Dimension sketch', x_pmc_cotas_mm:'Dimensions in mm',
+      x_pmc_copiar:'Copy dimensions', x_pmc_copiado:'Dimensions copied', x_pmc_no_copiado:'The dimensions could not be copied.',
+      x_pmc_sin_campo:'To save drum sketches a field is missing in the database. Run peticiones_setup.sql again in Supabase › SQL Editor and reload.',
       // ── v11.9: pedir una referencia desde Inventario ──
       x_inv_pedir:'Request', x_inv_pedir_tt:'Request this item',
       x_inv_pedir_cambios:'You have changed this product and the changes are not saved. If you continue, they will be lost.',
@@ -2772,6 +2904,45 @@ const I18N = {
       acceso_restringido_admin:'Restricted access: Supervisors and Administrators only.',
     },
     ar: {
+      // ── v11.10: croquis de medidas de bombos en "Pedir material" ──
+      x_pmc_que:'ماذا تطلب؟',
+      x_pmc_t_material:'مادة', x_pmc_t_retorno:'أسطوانة الرجوع', x_pmc_t_motriz:'أسطوانة القيادة',
+      x_pmc_t_retorno_eje:'أسطوانة الرجوع والعمود', x_pmc_t_motriz_eje:'أسطوانة القيادة والعمود',
+      x_pmc_cap_retorno:'أسطوانة الرجوع. رسم بدون مقياس؛ كل القياسات بالمليمتر.',
+      x_pmc_cap_motriz:'أسطوانة القيادة، منظر عام. رسم بدون مقياس؛ كل القياسات بالمليمتر.',
+      x_pmc_cap_detalle:'جهة المحرك مكبّرة: مقعد المحمل وطرف المحرك.',
+      x_pmc_cap_chavetero:'مجرى الخابور: مقطع العمود وطرف المحرك من جهة المجرى.',
+      x_pmc_lado1:'الجهة 1', x_pmc_lado2:'الجهة 2', x_pmc_lado_op:'الجهة المقابلة', x_pmc_lado_mot:'جهة المحرك',
+      x_pmc_bombo:'الأسطوانة', x_pmc_eje:'العمود', x_pmc_asiento:'المقعد', x_pmc_punta:'طرف المحرك',
+      x_pmc_seccion:'مقطع العمود', x_pmc_vista_ranura:'طرف المحرك من جهة المجرى',
+      x_pmc_g_bombo:'الأسطوانة والعمود', x_pmc_g_lado1:'العمود، الجهة 1', x_pmc_g_lado2:'العمود، الجهة 2',
+      x_pmc_g_opuesto:'الجهة المقابلة للمحرك', x_pmc_g_motor:'جهة المحرك', x_pmc_g_motor2:'جهة المحرك: المقعد والطرف', x_pmc_g_chav:'مجرى الخابور',
+      x_pmc_c_A:'طول الأسطوانة', x_pmc_h_A:'عرض السطح من الحافة إلى الحافة',
+      x_pmc_c_B:'قطر الأسطوانة', x_pmc_h_B:'القطر الخارجي',
+      x_pmc_c_C:'الطول الكلي للعمود', x_pmc_h_C:'من الطرف إلى الطرف',
+      x_pmc_c_D:'قطر العمود بجانب الأسطوانة', x_pmc_h_D:'جسم العمود',
+      x_pmc_c_E:'بروز العمود', x_pmc_h_E:'من حافة الأسطوانة إلى طرف العمود',
+      x_pmc_c_F:'قطر مقعد المحمل', x_pmc_h_F:'الجزء المخفّض من الطرف', x_pmc_h_F2m:'الدرجة الأولى',
+      x_pmc_c_G:'طول المقعد', x_pmc_h_G:'طول الجزء المخفّض', x_pmc_h_G2m:'طول الدرجة الأولى',
+      x_pmc_c_H:'قطر طرف المحرك', x_pmc_h_H:'جزء مجرى الخابور',
+      x_pmc_c_J:'طول طرف المحرك', x_pmc_h_J:'طول الجزء الذي فيه المجرى',
+      x_pmc_c_K:'عرض مجرى الخابور', x_pmc_h_K:'عرض المجرى',
+      x_pmc_c_L:'عمق مجرى الخابور', x_pmc_h_L:'من سطح العمود إلى القاع',
+      x_pmc_c_M:'طول مجرى الخابور', x_pmc_h_M:'طول المجرى',
+      x_pmc_c_N:'المسافة من المجرى إلى الطرف', x_pmc_h_N:'0 إذا وصل إلى طرف العمود',
+      x_pmc_lado1_ref:'الجهة 1 هي جهة…', x_pmc_lado1_ph:'الممر، الجدار، اللوحة الكهربائية…',
+      x_pmc_lado_de:'جهة {l}', x_pmc_lado1_es:'الجهة 1 = جهة {l}',
+      x_pmc_nota_rebaje:'إذا لم يكن لطرف العمود جزء مخفّض فإن F = D و G = E.',
+      x_pmc_nota_escalon:'إذا كانت جهة المحرك بدرجة واحدة فقط فإن H = F2 و J = 0.',
+      x_pmc_comp_falta:'التحقق: املأ A و C و E1 و E2 لترى هل E1 + A + E2 يساوي C.',
+      x_pmc_comp_ok:'مطابق: E1 + A + E2 = {s} مم، يساوي C.',
+      x_pmc_comp_mal:'غير مطابق: E1 + A + E2 = {s} مم و C = {c} مم (الفرق {d} مم). راجع هذه القياسات الأربعة.',
+      x_pmc_err_num:'اكتب الرقم فقط بالمليمتر في: {c}.',
+      x_pmc_err_vacio:'املأ قياسًا واحدًا على الأقل من الرسم.',
+      x_pmc_faltan:'هناك {n} قياسات غير مملوءة ({c}). هل ترسل الطلب على أي حال؟',
+      x_pmc_ficha:'رسم القياسات', x_pmc_cotas_mm:'القياسات بالمليمتر',
+      x_pmc_copiar:'نسخ القياسات', x_pmc_copiado:'تم نسخ القياسات', x_pmc_no_copiado:'تعذّر نسخ القياسات.',
+      x_pmc_sin_campo:'لحفظ رسومات الأسطوانات ينقص حقل في قاعدة البيانات. يجب تنفيذ peticiones_setup.sql من جديد في Supabase › SQL Editor ثم إعادة التحميل.',
       // ── v11.9: pedir una referencia desde Inventario ──
       x_inv_pedir:'طلب', x_inv_pedir_tt:'طلب هذا الصنف',
       x_inv_pedir_cambios:'غيّرت بيانات هذا المنتج ولم تُحفظ. إذا تابعت فستُفقد هذه التغييرات.',
@@ -16320,7 +16491,9 @@ const PeticionesPage = {
   _foto: null,
   _ids: [],
   _f: { q: '', estado: 'abiertas' },
-  _SQL: "-- ═══════════════════════════════════════════════════════════════════════════════════════════\n-- peticiones_setup.sql — Peticiones de material para compra (GMAO v11.5)          19/11/2026\n-- Ejecutar ENTERO en Supabase → SQL Editor → Run. Idempotente: se puede repetir sin problema.\n--\n-- Qué crea:\n--   · Tabla `peticiones_material`: lo que pide un mecánico (con el código del catálogo, una foto o\n--     una descripción), el pedido que hace el encargado al proveedor y la recepción.\n--   · Reglas en la propia base de datos (trigger), para que el registro sea el de lo que pasó:\n--       - una petición nace \"Solicitada\" y tiene que decir qué se pide (código, foto o descripción);\n--       - solo avanza  Solicitada → Pedida → Recibida,  o  Solicitada → Rechazada / Anulada;\n--         un pedido marcado por error se puede deshacer (Pedida → Solicitada);\n--       - la hora de cada paso la pone el servidor, y cada paso exige decir quién lo hace;\n--       - lo ya recibido, rechazado o anulado no se cambia.\n--   · Las fotos van al mismo almacén de fotos de las averías (bucket `fotos-averias`): no hay que\n--     crear nada más.\n--\n-- Comprobar:  select id, creado_at, almacen, solicitante, producto, descripcion, cantidad, estado, proveedor\n--             from public.peticiones_material order by creado_at desc limit 20;\n-- ═══════════════════════════════════════════════════════════════════════════════════════════\n\ncreate table if not exists public.peticiones_material (\n  id              text primary key,                     -- PM-AAAAMMDD-HHMMSS-xx\n  creado_at       timestamptz not null default now(),\n  almacen         text not null,\n  solicitante     text not null,                        -- quién lo pide\n  cod_producto    text,                                 -- código del catálogo de repuestos, si lo tiene\n  producto        text,                                 -- nombre del catálogo\n  descripcion     text,                                 -- descripción libre de lo que se necesita\n  foto_url        text,\n  foto_path       text,                                 -- ruta en el bucket fotos-averias\n  cantidad        numeric not null default 1,\n  unidad          text,\n  urgencia        text not null default 'Normal',       -- Normal | Urgente\n  destino         text,                                 -- para qué máquina o avería\n  estado          text not null default 'Solicitada',   -- Solicitada | Pedida | Recibida | Rechazada | Anulada\n  pedido_por      text,                                 -- encargado que hace el pedido\n  pedido_at       timestamptz,\n  proveedor       text,\n  pedido_ref      text,                                 -- nº de pedido o referencia\n  fecha_prevista  date,\n  nota_pedido     text,\n  recibido_por    text,\n  recibido_at     timestamptz,\n  nota_recepcion  text,\n  cerrado_por     text,                                 -- quién la rechaza o la anula\n  cerrado_at      timestamptz,\n  motivo          text\n);\ncreate index if not exists peticiones_material_almacen_estado_ix on public.peticiones_material (almacen, estado);\n\nalter table public.peticiones_material enable row level security;\ndrop policy if exists \"anon_all\" on public.peticiones_material;\ncreate policy \"anon_all\" on public.peticiones_material for all using (true) with check (true);\n\ncreate or replace function public.gmao_peticiones_reglas() returns trigger\nlanguage plpgsql as $$\ndeclare v_vacio boolean;\nbegin\n  if tg_op = 'INSERT' then\n    if coalesce(new.estado, 'Solicitada') <> 'Solicitada' then raise exception 'Una petición nace como \"Solicitada\".'; end if;\n    v_vacio := coalesce(trim(new.cod_producto), '') = '' and coalesce(trim(new.descripcion), '') = '' and coalesce(trim(new.foto_path), '') = '';\n    if v_vacio then raise exception 'Falta decir qué se pide: código, foto o descripción.'; end if;\n    if coalesce(trim(new.solicitante), '') = '' then raise exception 'Falta quién lo pide.'; end if;\n    if coalesce(new.cantidad, 0) <= 0 then raise exception 'La cantidad tiene que ser mayor que cero.'; end if;\n    new.estado := 'Solicitada'; new.creado_at := now();\n    new.pedido_por := null; new.pedido_at := null; new.recibido_por := null; new.recibido_at := null; new.cerrado_por := null; new.cerrado_at := null;\n    return new;\n  end if;\n  -- UPDATE\n  if old.estado in ('Recibida', 'Rechazada', 'Anulada') then\n    raise exception 'Una petición % ya no se puede cambiar.', lower(old.estado);\n  end if;\n  new.creado_at := old.creado_at; new.solicitante := old.solicitante;\n  if new.estado is distinct from old.estado then\n    if old.estado = 'Solicitada' and new.estado = 'Pedida' then\n      if coalesce(trim(new.pedido_por), '') = '' then raise exception 'Falta quién hace el pedido.'; end if;\n      new.pedido_at := now();\n    elsif old.estado = 'Pedida' and new.estado = 'Recibida' then\n      if coalesce(trim(new.recibido_por), '') = '' then raise exception 'Falta quién lo recibe.'; end if;\n      new.recibido_at := now();\n    elsif old.estado = 'Solicitada' and new.estado in ('Rechazada', 'Anulada') then\n      if coalesce(trim(new.cerrado_por), '') = '' then raise exception 'Falta quién la rechaza o la anula.'; end if;\n      if new.estado = 'Rechazada' and coalesce(trim(new.motivo), '') = '' then raise exception 'Falta el motivo del rechazo.'; end if;\n      new.cerrado_at := now();\n    elsif old.estado = 'Pedida' and new.estado = 'Solicitada' then          -- deshacer un pedido marcado por error\n      new.pedido_por := null; new.pedido_at := null; new.proveedor := null; new.pedido_ref := null; new.fecha_prevista := null; new.nota_pedido := null;\n    else\n      raise exception 'Cambio de estado no permitido: % → %.', old.estado, new.estado;\n    end if;\n  else\n    -- sin cambio de estado: no se tocan las marcas de quién y cuándo\n    new.pedido_at := old.pedido_at; new.recibido_por := old.recibido_por; new.recibido_at := old.recibido_at;\n    new.cerrado_por := old.cerrado_por; new.cerrado_at := old.cerrado_at;\n    if old.estado = 'Solicitada' then\n      new.pedido_por := null; new.proveedor := null; new.pedido_ref := null; new.fecha_prevista := null; new.nota_pedido := null;\n      if coalesce(new.cantidad, 0) <= 0 then raise exception 'La cantidad tiene que ser mayor que cero.'; end if;\n    else                                                                     -- Pedida: solo se retocan los datos del pedido\n      new.pedido_por := old.pedido_por;\n      new.cod_producto := old.cod_producto; new.producto := old.producto; new.descripcion := old.descripcion;\n      new.cantidad := old.cantidad; new.unidad := old.unidad; new.foto_url := old.foto_url; new.foto_path := old.foto_path;\n    end if;\n  end if;\n  return new;\nend $$;\n\ndrop trigger if exists gmao_peticiones_reglas on public.peticiones_material;\ncreate trigger gmao_peticiones_reglas\n  before insert or update on public.peticiones_material\n  for each row execute function public.gmao_peticiones_reglas();\n\nnotify pgrst, 'reload schema';\n",
+  _tipo: '',                                  // v11.10: '' = material; 'retorno' | 'motriz' = croquis de medidas de un bombo
+  _cqVals: { retorno: {}, motriz: {} },       // v11.10: lo escrito en las casillas del croquis
+  _SQL: "-- ═══════════════════════════════════════════════════════════════════════════════════════════\n-- peticiones_setup.sql — Peticiones de material para compra (GMAO v11.5)          19/11/2026\n-- Ejecutar ENTERO en Supabase → SQL Editor → Run. Idempotente: se puede repetir sin problema.\n--\n-- Qué crea:\n--   · Tabla `peticiones_material`: lo que pide un mecánico (con el código del catálogo, una foto o\n--     una descripción), el pedido que hace el encargado al proveedor y la recepción.\n--   · Reglas en la propia base de datos (trigger), para que el registro sea el de lo que pasó:\n--       - una petición nace \"Solicitada\" y tiene que decir qué se pide (código, foto, descripción o croquis);\n--       - solo avanza  Solicitada → Pedida → Recibida,  o  Solicitada → Rechazada / Anulada;\n--         un pedido marcado por error se puede deshacer (Pedida → Solicitada);\n--       - la hora de cada paso la pone el servidor, y cada paso exige decir quién lo hace;\n--       - lo ya recibido, rechazado o anulado no se cambia.\n--   · Las fotos van al mismo almacén de fotos de las averías (bucket `fotos-averias`): no hay que\n--     crear nada más.\n--   · v11.10: columna `croquis` (jsonb) con las medidas del croquis de un bombo (de retorno o motriz).\n--     Si la tabla ya existía, basta con volver a ejecutar este archivo entero: añade la columna y\n--     actualiza las reglas, sin tocar las peticiones que ya hay.\n--\n-- Comprobar:  select id, creado_at, almacen, solicitante, producto, descripcion, cantidad, estado, proveedor\n--             from public.peticiones_material order by creado_at desc limit 20;\n-- ═══════════════════════════════════════════════════════════════════════════════════════════\n\ncreate table if not exists public.peticiones_material (\n  id              text primary key,                     -- PM-AAAAMMDD-HHMMSS-xx\n  creado_at       timestamptz not null default now(),\n  almacen         text not null,\n  solicitante     text not null,                        -- quién lo pide\n  cod_producto    text,                                 -- código del catálogo de repuestos, si lo tiene\n  producto        text,                                 -- nombre del catálogo\n  descripcion     text,                                 -- descripción libre de lo que se necesita\n  foto_url        text,\n  foto_path       text,                                 -- ruta en el bucket fotos-averias\n  cantidad        numeric not null default 1,\n  unidad          text,\n  urgencia        text not null default 'Normal',       -- Normal | Urgente\n  destino         text,                                 -- para qué máquina o avería\n  estado          text not null default 'Solicitada',   -- Solicitada | Pedida | Recibida | Rechazada | Anulada\n  pedido_por      text,                                 -- encargado que hace el pedido\n  pedido_at       timestamptz,\n  proveedor       text,\n  pedido_ref      text,                                 -- nº de pedido o referencia\n  fecha_prevista  date,\n  nota_pedido     text,\n  recibido_por    text,\n  recibido_at     timestamptz,\n  nota_recepcion  text,\n  cerrado_por     text,                                 -- quién la rechaza o la anula\n  cerrado_at      timestamptz,\n  motivo          text\n);\ncreate index if not exists peticiones_material_almacen_estado_ix on public.peticiones_material (almacen, estado);\n-- v11.10: medidas del croquis de un bombo, cuando la petición lleva croquis\nalter table public.peticiones_material add column if not exists croquis jsonb;\n\nalter table public.peticiones_material enable row level security;\ndrop policy if exists \"anon_all\" on public.peticiones_material;\ncreate policy \"anon_all\" on public.peticiones_material for all using (true) with check (true);\n\ncreate or replace function public.gmao_peticiones_reglas() returns trigger\nlanguage plpgsql as $$\ndeclare v_vacio boolean;\nbegin\n  if tg_op = 'INSERT' then\n    if coalesce(new.estado, 'Solicitada') <> 'Solicitada' then raise exception 'Una petición nace como \"Solicitada\".'; end if;\n    v_vacio := coalesce(trim(new.cod_producto), '') = '' and coalesce(trim(new.descripcion), '') = '' and coalesce(trim(new.foto_path), '') = '' and new.croquis is null;\n    if v_vacio then raise exception 'Falta decir qué se pide: código, foto, descripción o croquis.'; end if;\n    if coalesce(trim(new.solicitante), '') = '' then raise exception 'Falta quién lo pide.'; end if;\n    if coalesce(new.cantidad, 0) <= 0 then raise exception 'La cantidad tiene que ser mayor que cero.'; end if;\n    new.estado := 'Solicitada'; new.creado_at := now();\n    new.pedido_por := null; new.pedido_at := null; new.recibido_por := null; new.recibido_at := null; new.cerrado_por := null; new.cerrado_at := null;\n    return new;\n  end if;\n  -- UPDATE\n  if old.estado in ('Recibida', 'Rechazada', 'Anulada') then\n    raise exception 'Una petición % ya no se puede cambiar.', lower(old.estado);\n  end if;\n  new.creado_at := old.creado_at; new.solicitante := old.solicitante;\n  if new.estado is distinct from old.estado then\n    if old.estado = 'Solicitada' and new.estado = 'Pedida' then\n      if coalesce(trim(new.pedido_por), '') = '' then raise exception 'Falta quién hace el pedido.'; end if;\n      new.pedido_at := now();\n    elsif old.estado = 'Pedida' and new.estado = 'Recibida' then\n      if coalesce(trim(new.recibido_por), '') = '' then raise exception 'Falta quién lo recibe.'; end if;\n      new.recibido_at := now();\n    elsif old.estado = 'Solicitada' and new.estado in ('Rechazada', 'Anulada') then\n      if coalesce(trim(new.cerrado_por), '') = '' then raise exception 'Falta quién la rechaza o la anula.'; end if;\n      if new.estado = 'Rechazada' and coalesce(trim(new.motivo), '') = '' then raise exception 'Falta el motivo del rechazo.'; end if;\n      new.cerrado_at := now();\n    elsif old.estado = 'Pedida' and new.estado = 'Solicitada' then          -- deshacer un pedido marcado por error\n      new.pedido_por := null; new.pedido_at := null; new.proveedor := null; new.pedido_ref := null; new.fecha_prevista := null; new.nota_pedido := null;\n    else\n      raise exception 'Cambio de estado no permitido: % → %.', old.estado, new.estado;\n    end if;\n  else\n    -- sin cambio de estado: no se tocan las marcas de quién y cuándo\n    new.pedido_at := old.pedido_at; new.recibido_por := old.recibido_por; new.recibido_at := old.recibido_at;\n    new.cerrado_por := old.cerrado_por; new.cerrado_at := old.cerrado_at;\n    if old.estado = 'Solicitada' then\n      new.pedido_por := null; new.proveedor := null; new.pedido_ref := null; new.fecha_prevista := null; new.nota_pedido := null;\n      if coalesce(new.cantidad, 0) <= 0 then raise exception 'La cantidad tiene que ser mayor que cero.'; end if;\n    else                                                                     -- Pedida: solo se retocan los datos del pedido\n      new.pedido_por := old.pedido_por;\n      new.cod_producto := old.cod_producto; new.producto := old.producto; new.descripcion := old.descripcion;\n      new.cantidad := old.cantidad; new.unidad := old.unidad; new.foto_url := old.foto_url; new.foto_path := old.foto_path; new.croquis := old.croquis;\n    end if;\n  end if;\n  return new;\nend $$;\n\ndrop trigger if exists gmao_peticiones_reglas on public.peticiones_material;\ncreate trigger gmao_peticiones_reglas\n  before insert or update on public.peticiones_material\n  for each row execute function public.gmao_peticiones_reglas();\n\nnotify pgrst, 'reload schema';\n",
 
   isOpen() { return window.location.hash.slice(1) === 'peticiones' && !!document.getElementById('pm-list'); },
   _esPriv() { return UserService.isAdmin() || UserService.isResponsable(); },
@@ -16344,7 +16517,7 @@ const PeticionesPage = {
   _corto(s, n) { const x = String(s || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n - 1).trimEnd() + '…' : x; },
   _val(id) { const e = document.getElementById(id); return e ? e.value : ''; },
   _prodNombre(p) { return [p.producto || p.nombre, p.tamano, p.tamano2, p.tamano3, p.tamano4].filter(Boolean).join(' '); },
-  _nombre(p) { return [p.cod_producto, p.producto].filter(Boolean).join(' · ') || this._corto(p.descripcion, 80) || t('x_pm_solo_foto'); },
+  _nombre(p) { return [p.cod_producto, p.producto].filter(Boolean).join(' · ') || this._cqTitulo((this._cq(p) || {}).tipo) || this._corto(p.descripcion, 80) || t('x_pm_solo_foto'); },
   _cant(p) { return `${String(p.cantidad == null ? 1 : +p.cantidad).replace('.', ',')}${p.unidad ? ' ' + p.unidad : ''}`; },
   _abierta(p) { return p.estado === 'Solicitada' || p.estado === 'Pedida'; },
   // Unidades que hay de ese código en el inventario de un centro (null si no está)
@@ -16378,6 +16551,11 @@ const PeticionesPage = {
     this._updateBadge();
   },
   _err(msg) {
+    // v11.10: falta la columna `croquis` (hay que volver a ejecutar peticiones_setup.sql)
+    if (/croquis/i.test(msg || '') && /does not exist|schema cache|could not find|no existe/i.test(msg || '')) {
+      if (UserService.isAdmin()) return this.verSQL(t('x_pmc_sin_campo'));
+      return toast(t('x_pmc_sin_campo'), 'error', 8000);
+    }
     if (/peticiones_material/i.test(msg || '') && /does not exist|schema cache|could not find|no existe/i.test(msg || '') && UserService.isAdmin()) return this.verSQL();
     toast(String(msg || 'Error').replace(/^\[[^\]]+\]\s*/, ''), 'error', 6000);
   },
@@ -16421,6 +16599,11 @@ const PeticionesPage = {
         <p style="font-size:13px;margin-bottom:10px">${t('x_pm_sin_tabla')}</p>
         ${UserService.isAdmin() ? `<button class="btn btn-secondary btn-sm" onclick="PeticionesPage.verSQL()">${t('x_sim_ver_sql')}</button>` : ''}
       </div>` : ''}
+      ${!this._sinTabla && UserService.isAdmin() && this._data.length && !('croquis' in this._data[0]) ? `
+      <div class="card" id="pmc-sin-campo" style="margin-bottom:16px">
+        <p style="font-size:13px;margin-bottom:10px">${t('x_pmc_sin_campo')}</p>
+        <button class="btn btn-secondary btn-sm" onclick="PeticionesPage.verSQL(t('x_pmc_sin_campo'))">${t('x_sim_ver_sql')}</button>
+      </div>` : ''}
       <div id="pm-list"></div>`;
     this._renderList();
     this._updateBadge();
@@ -16431,7 +16614,7 @@ const PeticionesPage = {
       if (f.estado === 'abiertas') { if (!this._abierta(p)) return false; }
       else if (f.estado === 'cerradas') { if (p.estado !== 'Rechazada' && p.estado !== 'Anulada') return false; }
       else if (f.estado && p.estado !== f.estado) return false;
-      return !q || _xlNorm([p.id, p.cod_producto, p.producto, p.descripcion, p.solicitante, p.proveedor, p.pedido_ref, p.destino, p.almacen].join(' ')).includes(q);
+      return !q || _xlNorm([p.id, p.cod_producto, p.producto, p.descripcion, p.solicitante, p.proveedor, p.pedido_ref, p.destino, p.almacen, this._cqTitulo((this._cq(p) || {}).tipo)].join(' ')).includes(q);
     });
   },
   _filtro(campo, valor) { this._f[campo] = valor; this._sel = {}; this._pinta(); },
@@ -16483,9 +16666,11 @@ const PeticionesPage = {
   _material(p, conDestino) {
     const esc = UI.esc;
     const foto = p.foto_url ? `<img class="pm-mini" src="${esc(p.foto_url)}" alt="" loading="lazy">` : (p.foto_path ? `<span class="pm-mini">${UI.ico('camera')}</span>` : '');
+    const cq = this._cq(p);   // v11.10: petición con croquis de medidas
     const tit = p.cod_producto ? `<strong>${esc(p.cod_producto)}</strong>${p.producto ? ' · ' + esc(p.producto) : ''}`
+      : cq ? `<strong>${esc(this._cqTitulo(cq.tipo))}</strong> · ${t('x_pmc_ficha')}`
       : (p.descripcion ? esc(this._corto(p.descripcion, 90)) : `<span class="pm-muted">${t('x_pm_solo_foto')}</span>`);
-    const sub = p.cod_producto && p.descripcion ? `<br><small class="pm-muted">${esc(this._corto(p.descripcion, 110))}</small>` : '';
+    const sub = (p.cod_producto || (cq && !this._cqEsAuto(p.descripcion))) && p.descripcion ? `<br><small class="pm-muted">${esc(this._corto(p.descripcion, 110))}</small>` : '';
     const para = conDestino && p.destino ? `<br><small class="pm-muted">${t('x_pm_col_para')}: ${esc(p.destino)}</small>` : '';
     return `<div class="pm-mat">${foto}<div>${tit}${sub}${para}</div></div>`;
   },
@@ -16556,6 +16741,216 @@ const PeticionesPage = {
   },
   _selNada() { this._sel = {}; document.querySelectorAll('.pm-cb').forEach(x => { x.checked = false; }); this._selUI(); },
 
+  // ── v11.10: croquis de medidas de un bombo (retorno o motriz) dentro de "Pedir material" ──
+  // Las medidas se guardan en la columna jsonb `croquis` de la petición:
+  //   { v:1, tipo:'retorno'|'motriz', medidas:{ A:800, B:219.5, … }, lado1:'pasillo' }
+  // Cada bloque es un croquis con los grupos de cotas que se rellenan debajo.
+  _CQ: {
+    retorno: [
+      { vista: 'retorno', grupos: [['x_pmc_g_bombo', ['A', 'B', 'C', 'D']], ['x_pmc_g_lado1', ['E1', 'F1', 'G1']], ['x_pmc_g_lado2', ['E2', 'F2', 'G2']]], nota: 'x_pmc_nota_rebaje' },
+    ],
+    motriz: [
+      { vista: 'motriz', grupos: [['x_pmc_g_bombo', ['A', 'B', 'C', 'D']], ['x_pmc_g_opuesto', ['E1', 'F1', 'G1']], ['x_pmc_g_motor', ['E2']]], nota: 'x_pmc_nota_rebaje' },
+      { vista: 'detalle', grupos: [['x_pmc_g_motor2', ['F2', 'G2', 'H', 'J']]], nota: 'x_pmc_nota_escalon' },
+      { vista: 'chavetero', grupos: [['x_pmc_g_chav', ['K', 'L', 'M', 'N']]] },
+    ],
+  },
+  _CQ_ES: { retorno: 'Bombo de retorno y eje', motriz: 'Bombo motriz y eje' },
+  // Croquis de una petición (objeto) o null si no lleva
+  _cq(p) {
+    let c = p && p.croquis;
+    if (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { c = null; } }
+    return c && this._CQ[c.tipo] ? c : null;
+  },
+  _cqTitulo(tipo) { return tipo === 'retorno' ? t('x_pmc_t_retorno_eje') : tipo === 'motriz' ? t('x_pmc_t_motriz_eje') : ''; },
+  // Descripción que se guarda cuando el mecánico no escribe ninguna
+  _cqAutoDesc(tipo) { return `${this._CQ_ES[tipo]} (croquis de medidas)`; },
+  _cqEsAuto(d) { return /\(croquis de medidas\)$/.test(String(d || '')); },
+  _cqCotas(tipo) { return this._CQ[tipo].flatMap(b => b.grupos.flatMap(g => g[1])); },
+  // [nombre, aclaración] de una cota
+  _cqLbl(tipo, c) {
+    const k = c.replace(/\d$/, ''), h = tipo === 'motriz' && (c === 'F2' || c === 'G2') ? c + 'm' : k;
+    return [t('x_pmc_c_' + k), t('x_pmc_h_' + h)];
+  },
+  _cqNum(v) { const s = String(v == null ? '' : v).trim(); return /^\d+([.,]\d+)?$/.test(s) ? parseFloat(s.replace(',', '.')) : null; },
+  _cqFmt(n) { return String(Math.round(n * 100) / 100).replace('.', ','); },
+  // Comprobación E1 + A + E2 = C sobre medidas numéricas
+  _cqCheck(m) {
+    if (!['A', 'C', 'E1', 'E2'].every(k => typeof m[k] === 'number')) return null;
+    const suma = m.E1 + m.A + m.E2;
+    return { suma, c: m.C, dif: Math.round((m.C - suma) * 10) / 10 };
+  },
+  _cqCompTxt(m) {
+    const r = this._cqCheck(m);
+    if (!r) return { cls: '', txt: t('x_pmc_comp_falta'), dato: false };
+    if (r.dif === 0) return { cls: ' ok', txt: tf('x_pmc_comp_ok', { s: this._cqFmt(r.suma) }), dato: true };
+    return { cls: ' aviso', txt: tf('x_pmc_comp_mal', { s: this._cqFmt(r.suma), c: this._cqFmt(r.c), d: this._cqFmt(Math.abs(r.dif)) }), dato: true };
+  },
+  // Dibujo del croquis (SVG). vista: retorno | motriz | detalle | chavetero
+  _cqSvg(vista) {
+    const n = v => String(Math.round(v * 100) / 100);
+    const pts = a => a.map(p => `${n(p[0])},${n(p[1])}`).join(' ');
+    const ln = (x1, y1, x2, y2, c) => `<line${c ? ` class="${c}"` : ''} x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+    const ah = (x, y, d) => `<polygon points="${pts(d === 'l' ? [[x, y], [x + 7, y - 3], [x + 7, y + 3]] : d === 'r' ? [[x, y], [x - 7, y - 3], [x - 7, y + 3]] : d === 'u' ? [[x, y], [x - 3, y + 7], [x + 3, y + 7]] : [[x, y], [x - 3, y - 7], [x + 3, y - 7]])}"/>`;
+    const tag = (x, y, l) => { const w = l.length === 1 ? 16 : 24; return `<rect class="ha" x="${n(x - w / 2 - 1.5)}" y="${n(y - 9.5)}" width="${w + 3}" height="19"/><rect class="tg" x="${n(x - w / 2)}" y="${n(y - 8)}" width="${w}" height="16"/><text class="tt" x="${n(x)}" y="${n(y + 4)}" text-anchor="middle">${l}</text><rect class="hi" x="${n(x - 20)}" y="${n(y - 17)}" width="40" height="34"/>`; };
+    const g = (c, ...p) => `<g class="pmc-cota" data-cota="${c}">${p.join('')}</g>`;
+    const dh = (x1, x2, y, l) => ln(x1, y, x2, y) + ah(x1, y, 'l') + ah(x2, y, 'r') + tag((x1 + x2) / 2, y, l);                         // horizontal
+    const dv = (x, y1, y2, l, ty) => ln(x, y1, x, y2) + ah(x, y1, 'u') + ah(x, y2, 'd') + tag(x, ty == null ? (y1 + y2) / 2 : ty, l);  // vertical, flechas por dentro
+    const dvo = (x, y1, y2, l) => ln(x, y1 - 14, x, y2 + 14) + ah(x, y1, 'd') + ah(x, y2, 'u') + tag(x, y1 - 23, l);                   // vertical corta, flechas por fuera
+    const tx = (x, y, k, c, a) => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a || 'start'}">${UI.esc(t(k))}</text>`;
+    const zz = (x, y1, y2) => { const p = [[x, y1]]; let y = y1, s = 1; while (y + 10 < y2) { y += 10; p.push([x + s * 3, y]); s = -s; } p.push([x, y2]); return `<polyline class="ro" points="${pts(p)}"/>`; };
+    const svg = (h, cuerpo) => `<svg viewBox="0 0 360 ${h}" role="img" aria-label="${UI.esc(t('x_pmc_cap_' + vista))}">${cuerpo}</svg>`;
+    if (vista === 'retorno') {
+      const eje = [[30, 95], [72, 95], [72, 91], [288, 91], [288, 95], [330, 95], [330, 113], [288, 113], [288, 117], [72, 117], [72, 113], [30, 113]];
+      return svg(206, `<polygon class="pz" points="${pts(eje)}"/><rect class="pz bo" x="102" y="62" width="156" height="84"/>` +
+        ln(102, 91, 258, 91, 'oc') + ln(102, 117, 258, 117, 'oc') + ln(22, 104, 338, 104, 'si') +
+        tx(58, 28, 'x_pmc_lado1', 'rt', 'middle') + tx(302, 28, 'x_pmc_lado2', 'rt', 'middle') + tx(112, 79, 'x_pmc_bombo', 'tx') + tx(87, 86, 'x_pmc_eje', 'tx', 'middle') +
+        `<g class="rf">${ln(30, 116, 30, 199)}${ln(330, 116, 330, 199)}</g>` +
+        g('A', ln(102, 60, 102, 33), ln(258, 60, 258, 33), dh(102, 258, 38, 'A')) +
+        g('B', dv(180, 62, 146, 'B', 80)) +
+        g('D', dvo(273, 91, 117, 'D')) +
+        g('F1', ln(28, 95, 10, 95), ln(28, 113, 10, 113), dvo(17, 95, 113, 'F1')) +
+        g('F2', ln(332, 95, 350, 95), ln(332, 113, 350, 113), dvo(343, 95, 113, 'F2')) +
+        g('G1', ln(72, 120, 72, 139), dh(30, 72, 134, 'G1')) +
+        g('G2', ln(288, 120, 288, 139), dh(288, 330, 134, 'G2')) +
+        g('E1', ln(102, 149, 102, 173), dh(30, 102, 168, 'E1')) +
+        g('E2', ln(258, 149, 258, 173), dh(258, 330, 168, 'E2')) +
+        g('C', dh(30, 330, 194, 'C')));
+    }
+    if (vista === 'motriz') {
+      const eje = [[30, 94], [72, 94], [72, 91], [280, 91], [280, 94], [300, 94], [300, 97], [330, 97], [330, 111], [300, 111], [300, 114], [280, 114], [280, 117], [72, 117], [72, 114], [30, 114]];
+      return svg(206, `<polygon class="pz" points="${pts(eje)}"/><rect class="pz bo" x="86" y="62" width="164" height="84"/>` +
+        ln(86, 91, 250, 91, 'oc') + ln(86, 117, 250, 117, 'oc') + `<rect class="ra" x="305" y="101.5" width="20" height="5" rx="2.5"/>` + ln(22, 104, 338, 104, 'si') +
+        tx(58, 28, 'x_pmc_lado_op', 'rt', 'middle') + tx(296, 28, 'x_pmc_lado_mot', 'rt', 'middle') + tx(96, 79, 'x_pmc_bombo', 'tx') +
+        `<g class="rf">${ln(30, 117, 30, 199)}${ln(330, 114, 330, 199)}</g>` +
+        g('A', ln(86, 60, 86, 33), ln(250, 60, 250, 33), dh(86, 250, 38, 'A')) +
+        g('B', dv(168, 62, 146, 'B', 80)) +
+        g('D', dvo(265, 91, 117, 'D')) +
+        g('F1', ln(28, 94, 10, 94), ln(28, 114, 10, 114), dvo(17, 94, 114, 'F1')) +
+        g('G1', ln(72, 120, 72, 139), dh(30, 72, 134, 'G1')) +
+        g('E1', ln(86, 149, 86, 173), dh(30, 86, 168, 'E1')) +
+        g('E2', ln(250, 149, 250, 173), dh(250, 330, 168, 'E2')) +
+        g('C', dh(30, 330, 194, 'C')));
+    }
+    if (vista === 'detalle') {
+      const eje = [[70, 66], [120, 66], [120, 73], [210, 73], [210, 79], [326, 79], [326, 113], [210, 113], [210, 119], [120, 119], [120, 126], [70, 126]];
+      return svg(172, `<polygon class="pz" points="${pts(eje)}"/><rect class="bf" x="12" y="30" width="58" height="132"/><polyline class="ar" points="12,30 70,30 70,162 12,162"/>` + zz(12, 30, 162) +
+        `<rect class="ra" x="232" y="90" width="76" height="12" rx="6"/>` + ln(6, 96, 336, 96, 'si') +
+        tx(20, 47, 'x_pmc_bombo', 'tx') + tx(173, 64, 'x_pmc_asiento', 'tx', 'middle') + tx(262, 70, 'x_pmc_punta', 'tx', 'middle') +
+        g('F2', dv(165, 73, 119, 'F2')) +
+        g('H', ln(328, 79, 350, 79), ln(328, 113, 350, 113), dvo(342, 79, 113, 'H')) +
+        g('G2', ln(120, 129, 120, 151), ln(210, 122, 210, 151), dh(120, 210, 146, 'G2')) +
+        g('J', ln(210, 122, 210, 151), ln(326, 116, 326, 151), dh(210, 326, 146, 'J')));
+    }
+    // chavetero: sección del eje (K, L) y punta de motor vista desde la ranura (M, N)
+    const d = 'M99,53.96 A44,44 0 1 1 73,53.96 L73,68 L99,68 Z';
+    return svg(172, `<defs><pattern id="pmc-rayado" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#868686" stroke-width="1"/></pattern></defs>` +
+      `<path class="pz" d="${d}"/><path d="${d}" fill="url(#pmc-rayado)"/><path class="ar" d="${d}"/>` +
+      ln(34, 96, 138, 96, 'si') + ln(86, 48, 86, 148, 'si') + tx(86, 166, 'x_pmc_seccion', 'tx', 'middle') +
+      g('K', ln(73, 51, 73, 29), ln(99, 51, 99, 29), ln(57, 34, 113, 34), ah(73, 34, 'r'), ah(99, 34, 'l'), tag(48, 34, 'K')) +
+      g('L', ln(102, 52, 158, 52), ln(102, 68, 158, 68), dvo(152, 52, 68, 'L')) +
+      `<polygon class="pz" points="196,78 326,78 326,122 196,122"/><rect class="bl" x="194" y="79" width="4" height="42"/>` + zz(196, 78, 122) +
+      `<rect class="ra" x="214" y="93" width="86" height="14" rx="7"/>` + ln(188, 100, 336, 100, 'si') + tx(261, 166, 'x_pmc_vista_ranura', 'tx', 'middle') +
+      g('M', ln(214, 91, 214, 39), ln(300, 91, 300, 39), dh(214, 300, 44, 'M')) +
+      g('N', ln(326, 75, 326, 39), ln(300, 44, 338, 44), ah(326, 44, 'l'), ah(300, 44, 'r'), tag(347, 44, 'N')));
+  },
+  // Croquis y casillas de medidas del formulario
+  _cqForm(tipo) {
+    const esc = UI.esc, v = this._cqVals[tipo] || {};
+    return this._CQ[tipo].map(b => `<div class="pmc-bloque">
+      <figure class="pmc-fig">${this._cqSvg(b.vista)}<figcaption>${t('x_pmc_cap_' + b.vista)}</figcaption></figure>
+      ${b.grupos.map(([grupo, cotas]) => `
+        <div class="pmc-sec">${t(grupo)}</div>
+        ${grupo === 'x_pmc_g_lado1' ? `<div class="pmc-lado"><label for="pmc-lado1">${t('x_pmc_lado1_ref')}</label><input class="form-input" id="pmc-lado1" maxlength="60" autocomplete="off" placeholder="${t('x_pmc_lado1_ph')}" value="${esc(v._lado1 || '')}" oninput="PeticionesPage._cqSet('_lado1', this.value)"></div>` : ''}
+        <div class="pmc-filas">${cotas.map(c => { const [nom, acl] = this._cqLbl(tipo, c); return `
+          <div class="pmc-fila"><span class="pmc-letra" aria-hidden="true">${c}</span>
+            <label for="pmc-${c}"><b>${nom}</b><small>${acl}</small></label>
+            <span class="pmc-caja"><input class="form-input" id="pmc-${c}" data-cota="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(v[c] || '')}" oninput="PeticionesPage._cqSet('${c}', this.value, this)"><span>mm</span></span></div>`; }).join('')}
+        </div>`).join('')}
+      ${b.nota ? `<p class="pmc-nota">${t(b.nota)}</p>` : ''}</div>`).join('') + `<div class="pmc-comp" id="pmc-comp"></div>`;
+  },
+  // Cambia entre material normal ('') y croquis de bombo ('retorno' | 'motriz')
+  _setTipo(tipo) {
+    this._tipo = this._CQ[tipo] ? tipo : '';
+    document.querySelectorAll('#pmc-tipo .pmc-tipo-b').forEach(b => { const on = b.dataset.tipo === this._tipo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    const cat = document.getElementById('pm-cat-campo'), z = document.getElementById('pmc-zona');
+    if (cat) cat.style.display = this._tipo ? 'none' : '';
+    if (this._tipo) { this._quitarProd(); const r = document.getElementById('pm-cat-res'); if (r) r.innerHTML = ''; }
+    if (!z) return;
+    z.style.display = this._tipo ? '' : 'none';
+    z.innerHTML = this._tipo ? this._cqForm(this._tipo) : '';
+    if (!this._tipo) return;
+    if (!z._pmc) {   // al entrar en una casilla se marca su cota en el dibujo; al tocar una letra del dibujo se va a su casilla
+      z._pmc = true;
+      z.addEventListener('focusin', e => this._cqMarca(e.target && e.target.dataset ? e.target.dataset.cota : ''));
+      z.addEventListener('focusout', () => this._cqMarca(''));
+      z.addEventListener('click', e => { const c = e.target.closest ? e.target.closest('.pmc-cota') : null; const i = c && document.getElementById('pmc-' + c.dataset.cota); if (i) i.focus(); });
+    }
+    this._cqComp();
+  },
+  _cqMarca(c) { document.querySelectorAll('#pmc-zona .pmc-cota').forEach(el => el.classList.toggle('on', !!c && el.dataset.cota === c)); },
+  _cqSet(c, valor, inp) {
+    if (!this._tipo) return;
+    (this._cqVals[this._tipo] = this._cqVals[this._tipo] || {})[c] = valor;
+    if (inp) inp.classList.toggle('pmc-mal', String(valor).trim() !== '' && this._cqNum(valor) == null);
+    this._cqComp();
+  },
+  _cqComp() {
+    const el = document.getElementById('pmc-comp'); if (!el || !this._tipo) return;
+    const r = this._cqCompTxt(this._cqDatos(this._tipo).dato.medidas);
+    el.className = 'pmc-comp' + r.cls; el.textContent = r.txt;
+  },
+  // Lo escrito en el formulario: { dato (lo que se guarda), n (medidas válidas), mal (no numéricas), faltan (vacías) }
+  _cqDatos(tipo) {
+    const v = this._cqVals[tipo] || {}, medidas = {}, mal = [], faltan = [];
+    const lee = id => { const e = document.getElementById(id); return String(e ? e.value : '').trim(); };
+    this._cqCotas(tipo).forEach(c => {
+      const s = lee('pmc-' + c) || String(v[c] || '').trim();
+      if (!s) return faltan.push(c);
+      const x = this._cqNum(s);
+      if (x == null) mal.push(c); else medidas[c] = x;
+    });
+    const dato = { v: 1, tipo, medidas }, lado1 = lee('pmc-lado1') || String(v._lado1 || '').trim();
+    if (tipo === 'retorno' && lado1) dato.lado1 = lado1;
+    return { dato, n: Object.keys(medidas).length, mal, faltan };
+  },
+  // Bloque de la ficha: croquis, tabla de medidas, comprobación y copiar
+  _cqFicha(p) {
+    const c = this._cq(p); if (!c) return '';
+    const esc = UI.esc, m = c.medidas || {}, comp = this._cqCompTxt(m);
+    const filas = this._CQ[c.tipo].map(b => b.grupos.map(([grupo, cotas]) => `
+      <tr class="pmc-tg"><th colspan="3">${t(grupo)}${grupo === 'x_pmc_g_lado1' && c.lado1 ? ' · ' + esc(tf('x_pmc_lado_de', { l: c.lado1 })) : ''}</th></tr>
+      ${cotas.map(k => `<tr><td class="pmc-tc">${k}</td><td>${this._cqLbl(c.tipo, k)[0]}</td><td class="pmc-tv">${typeof m[k] === 'number' ? esc(this._cqFmt(m[k])) + ' mm' : '—'}</td></tr>`).join('')}`).join('')).join('');
+    return `<div class="detail-field full" id="pmc-ficha"><label>${t('x_pmc_ficha')} · ${esc(this._cqTitulo(c.tipo))}</label>
+      ${this._CQ[c.tipo].map(b => `<figure class="pmc-fig">${this._cqSvg(b.vista)}</figure>`).join('')}
+      <table class="pmc-tabla"><tbody>${filas}</tbody></table>
+      ${comp.dato ? `<div class="pmc-comp${comp.cls}">${esc(comp.txt)}</div>` : ''}
+      <button type="button" class="btn btn-secondary btn-sm" id="pmc-copiar" onclick="PeticionesPage.copiarCroquis('${esc(p.id)}')">${t('x_pmc_copiar')}</button></div>`;
+  },
+  // Medidas en una línea (Excel) y en texto para copiar y enviar
+  _cqLinea(p) {
+    const c = this._cq(p); if (!c) return '';
+    const m = c.medidas || {};
+    return this._cqCotas(c.tipo).filter(k => typeof m[k] === 'number').map(k => `${k}=${this._cqFmt(m[k])}`).concat(c.lado1 ? [tf('x_pmc_lado1_es', { l: c.lado1 })] : []).join('; ');
+  },
+  _cqTexto(p) {
+    const c = this._cq(p); if (!c) return '';
+    const m = c.medidas || {}, L = [`${p.id} · ${this._cqTitulo(c.tipo)}`, [p.almacen, p.solicitante, this._fh(p.creado_at)].filter(Boolean).join(' · '), '', t('x_pmc_cotas_mm')];
+    this._CQ[c.tipo].forEach(b => b.grupos.forEach(([grupo, cotas]) => {
+      L.push('', t(grupo) + (grupo === 'x_pmc_g_lado1' && c.lado1 ? ` (${tf('x_pmc_lado_de', { l: c.lado1 })})` : '') + ':');
+      cotas.forEach(k => L.push(`${k} (${this._cqLbl(c.tipo, k)[0]}): ${typeof m[k] === 'number' ? this._cqFmt(m[k]) : '-'}`));
+    }));
+    const comp = this._cqCompTxt(m);
+    if (comp.dato) L.push('', comp.txt);
+    if (p.descripcion && !this._cqEsAuto(p.descripcion)) L.push('', `${t('x_pm_lbl_desc')}: ${p.descripcion}`);
+    return L.join('\n');
+  },
+  async copiarCroquis(id) {
+    const p = this._data.find(x => x.id === id); if (!p) return;
+    try { await navigator.clipboard.writeText(this._cqTexto(p)); toast(t('x_pmc_copiado'), 'success'); }
+    catch (e) { toast(t('x_pmc_no_copiado'), 'error', 5000); }
+  },
+
   // ── Pedir material (cualquiera de mantenimiento) ─────────────────
   // v11.9: pedir una referencia concreta desde otra pantalla (Inventario): el formulario de siempre, con el código elegido
   async pedirRef(cod, alm) {
@@ -16570,17 +16965,23 @@ const PeticionesPage = {
   openNueva(manten) {
     if (!this._puede()) return;
     this._prod = null; this._foto = null;
+    this._tipo = ''; this._cqVals = { retorno: {}, motriz: {} };   // v11.10
     const eff = UserService.getEffectiveAlmacen(), fijo = !!eff && eff !== 'Todos';
     const def = (manten && manten.alm) || (fijo ? eff : this._limite());
     Modal.open(t('x_pm_nueva'), `
       <form id="pm-form" class="form-grid" onsubmit="return false">
         <div class="form-field full">
+          <label>${t('x_pmc_que')}</label>
+          <div class="pmc-tipo" id="pmc-tipo">${[['', 'x_pmc_t_material'], ['retorno', 'x_pmc_t_retorno'], ['motriz', 'x_pmc_t_motriz']].map(([v, k]) => `<button type="button" class="pmc-tipo-b${v ? '' : ' on'}" data-tipo="${v}" aria-pressed="${v ? 'false' : 'true'}" onclick="PeticionesPage._setTipo(this.dataset.tipo)">${t(k)}</button>`).join('')}</div>
+        </div>
+        <div class="form-field full" id="pm-cat-campo">
           <label for="pm-q-cat">${t('x_pm_lbl_catalogo')}</label>
           <div id="pm-prod-sel"></div>
           <input class="form-input" id="pm-q-cat" type="search" autocomplete="off" placeholder="${t('x_pm_ph_catalogo')}" oninput="PeticionesPage._buscar(this.value)">
           <div id="pm-cat-res" class="pm-cat-res"></div>
           <small class="pm-muted">${t('x_pm_cat_ayuda')}</small>
         </div>
+        <div class="form-field full" id="pmc-zona" style="display:none"></div>
         <div class="form-field full"><label for="pm-desc">${t('x_pm_lbl_desc')}</label>
           <textarea class="form-input" id="pm-desc" rows="3" maxlength="600" placeholder="${t('x_pm_ph_desc')}"></textarea></div>
         <div class="form-field full"><label>${t('x_pm_lbl_foto')}</label>
@@ -16638,9 +17039,13 @@ const PeticionesPage = {
   async _guardar(otra) {
     const u = UserService.getUser(); if (!u || !this._puede()) return;
     const desc = this._val('pm-desc').trim(), cant = parseFloat(String(this._val('pm-cant')).replace(',', '.')), alm = this._val('pm-alm');
-    if (!this._prod && !desc && !this._foto) return toast(t('x_pm_err_que'), 'error', 5000);
+    const cq = this._tipo ? this._cqDatos(this._tipo) : null;   // v11.10: croquis de medidas de un bombo
+    if (cq && cq.mal.length) return toast(tf('x_pmc_err_num', { c: cq.mal.join(', ') }), 'error', 6000);
+    if (cq && !cq.n) return toast(t('x_pmc_err_vacio'), 'error', 5000);
+    if (!this._prod && !desc && !this._foto && !cq) return toast(t('x_pm_err_que'), 'error', 5000);
     if (!(cant > 0)) return toast(t('x_pm_err_cant'), 'error', 4000);
     if (!alm) return toast(t('x_pm_err_alm'), 'error', 4000);
+    if (cq && cq.faltan.length && !await Modal.confirm(tf('x_pmc_faltan', { n: cq.faltan.length, c: cq.faltan.join(', ') }), { okText: t('x_pm_guardar'), danger: false })) return;
     const botones = ['pm-save', 'pm-save-otra'].map(i => document.getElementById(i)).filter(Boolean);
     botones.forEach(b => { b.disabled = true; });
     const id = this._nuevoId();
@@ -16657,6 +17062,8 @@ const PeticionesPage = {
       urgencia: this._val('pm-urg') === 'Urgente' ? 'Urgente' : 'Normal', destino: this._val('pm-dest').trim() || null,
       estado: 'Solicitada', creado_at: new Date().toISOString(),
     };
+    // v11.10: la clave `croquis` solo viaja si hay croquis, así el resto de peticiones no depende de la columna nueva
+    if (cq) { fila.croquis = cq.dato; if (!fila.descripcion) fila.descripcion = this._cqAutoDesc(cq.dato.tipo); }
     const { error } = await sb.from('peticiones_material').insert(fila);
     botones.forEach(b => { b.disabled = false; });
     if (error) return this._err(error.message);
@@ -16688,6 +17095,7 @@ const PeticionesPage = {
         ${p.destino ? campo(t('x_pm_lbl_dest'), esc(p.destino)) : ''}
         ${p.descripcion ? campo(t('x_pm_lbl_desc'), esc(p.descripcion).replace(/\n/g, '<br>'), true) : ''}
         ${p.foto_url ? campo(t('x_pm_lbl_foto'), `<a href="${esc(p.foto_url)}" target="_blank" rel="noopener"><img class="pm-foto-grande" src="${esc(p.foto_url)}" alt=""></a>`, true) : ''}
+        ${this._cqFicha(p)}
         ${p.proveedor ? campo(t('x_pm_h_pedido'), `${esc(p.proveedor)}${p.pedido_ref ? ' · ' + esc(p.pedido_ref) : ''}${p.fecha_prevista ? ' · ' + esc(tf('x_pm_prevista', { f: this._dia(p.fecha_prevista) })) : ''}<br><small class="pm-muted">${quien(p.pedido_por, p.pedido_at)}${p.nota_pedido ? ' · ' + esc(p.nota_pedido) : ''}</small>`, true) : ''}
         ${p.recibido_at || p.recibido_por ? campo(t('x_pm_h_recibido'), quien(p.recibido_por, p.recibido_at), true) : ''}
         ${p.estado === 'Rechazada' || p.estado === 'Anulada' ? campo(t('x_pm_h_cerrado'), `${quien(p.cerrado_por, p.cerrado_at)}${p.motivo ? '<br>' + esc(p.motivo) : ''}`, true) : ''}
@@ -16775,12 +17183,12 @@ const PeticionesPage = {
   exportExcel() {
     if (!this._esPriv()) return;
     const cab = ['ID', 'Fecha', 'Almacén', 'Lo pide', 'Código', 'Material', 'Descripción', 'Cantidad', 'Unidad', 'Urgencia', 'Para', 'Estado',
-      'Proveedor', 'Ref. pedido', 'Pedido por', 'Pedido el', 'Fecha prevista', 'Nota del pedido', 'Recibido por', 'Recibido el', 'Rechazada/anulada por', 'Rechazada/anulada el', 'Motivo', 'Foto'];
+      'Proveedor', 'Ref. pedido', 'Pedido por', 'Pedido el', 'Fecha prevista', 'Nota del pedido', 'Recibido por', 'Recibido el', 'Rechazada/anulada por', 'Rechazada/anulada el', 'Motivo', 'Foto', 'Croquis', 'Medidas (mm)'];
     const filas = this._data.slice().sort((a, b) => String(a.creado_at || '').localeCompare(String(b.creado_at || ''))).map(p => [
       p.id, this._fh(p.creado_at), p.almacen || '', p.solicitante || '', p.cod_producto || '', p.producto || '', p.descripcion || '', p.cantidad == null ? '' : +p.cantidad, p.unidad || '', p.urgencia || '', p.destino || '', p.estado || '',
-      p.proveedor || '', p.pedido_ref || '', p.pedido_por || '', this._fh(p.pedido_at), p.fecha_prevista || '', p.nota_pedido || '', p.recibido_por || '', this._fh(p.recibido_at), p.cerrado_por || '', this._fh(p.cerrado_at), p.motivo || '', p.foto_url || '']);
+      p.proveedor || '', p.pedido_ref || '', p.pedido_por || '', this._fh(p.pedido_at), p.fecha_prevista || '', p.nota_pedido || '', p.recibido_por || '', this._fh(p.recibido_at), p.cerrado_por || '', this._fh(p.cerrado_at), p.motivo || '', p.foto_url || '', this._cqTitulo((this._cq(p) || {}).tipo), this._cqLinea(p)]);
     const ws = XLSX.utils.aoa_to_sheet([cab, ...filas]);
-    ws['!cols'] = [22, 16, 11, 18, 10, 30, 40, 9, 8, 9, 22, 11, 22, 14, 18, 16, 13, 26, 18, 16, 18, 16, 30, 40].map(w => ({ wch: w }));
+    ws['!cols'] = [22, 16, 11, 18, 10, 30, 40, 9, 8, 9, 22, 11, 22, 14, 18, 16, 13, 26, 18, 16, 18, 16, 30, 40, 24, 60].map(w => ({ wch: w }));
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Peticiones');
     const d = new Date();
@@ -16796,9 +17204,9 @@ const PeticionesPage = {
     if (!this.isOpen()) await this._load();
     this._updateBadge();
   },
-  verSQL() {
+  verSQL(msg) {
     Modal.open(t('x_pm_sql_titulo'), `
-      <p style="font-size:13px;color:var(--gray-muted);margin-bottom:8px">${t('x_pm_sin_tabla')}</p>
+      <p style="font-size:13px;color:var(--gray-muted);margin-bottom:8px">${msg || t('x_pm_sin_tabla')}</p>
       <textarea readonly id="pm-sql" style="width:100%;height:300px;font-family:monospace;font-size:11px;background:var(--bg);border:1px solid var(--border);padding:12px;color:var(--text);resize:vertical;direction:ltr">${UI.esc(this._SQL)}</textarea>`,
       `<button class="btn btn-secondary" onclick="navigator.clipboard?.writeText(document.getElementById('pm-sql').value);toast('SQL','success')">${t('x_copiar_sql')}</button>
        <button class="btn btn-primary" onclick="Modal.close()">${t('close')}</button>`);
